@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tombola SQUARE Festival</title>
+    <style>
+        /* Styles de base pour simuler Tailwind CSS localement */
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f0f4f8; /* bg-gray-100 approx */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem; /* p-4 approx */
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 1rem; /* rounded-lg approx */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2rem; /* p-8 approx */
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* gap-6 approx */
+        }
+        /* Styles des titres et textes */
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; } /* 30px */
+        .text-5xl { font-size: 3rem; line-height: 1; } /* 48px */
+        .text-6xl { font-size: 3.75rem; line-height: 1; } /* 60px */
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; } /* 18px */
+        .text-md { font-size: 1rem; line-height: 1.5rem; } /* 16px */
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; } /* 20px */
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; } /* 14px */
+
+        .font-extrabold { font-weight: 800; }
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        .font-medium { font-weight: 500; }
+
+        .text-center { text-align: center; }
+        .text-gray-800 { color: #1f2937; }
+        .text-gray-700 { color: #374151; }
+        .text-blue-700 { color: #1d4ed8; }
+        .text-blue-800 { color: #1e40af; }
+        .text-gray-300 { color: #d1d5db; }
+        /* .text-gray-800 est déjà défini plus haut */
+
+        .uppercase { text-transform: uppercase; }
+        .tracking-widest { letter-spacing: 0.1em; }
+
+        /* Espacements */
+        .mb-4 { margin-bottom: 1rem; } /* 16px */
+        .mt-1 { margin-top: 0.25rem; } /* 4px */
+        .mt-2 { margin-top: 0.5rem; } /* 8px */
+        .mt-4 { margin-top: 1rem; } /* 16px */
+        .mr-2 { margin-right: 0.5rem; } /* 8px */
+        .ml-2 { margin-left: 0.5rem; } /* 8px */
+        .-mt-1 { margin-top: -0.25rem; } /* -4px */
+        .-mt-2 { margin-top: -0.5rem; } /* -8px */
+
+
+        /* Flexbox */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+
+
+        /* Visibilité */
+        /* La classe hidden est maintenant gérée par JS pour les modales */
+        .hidden { display: none; }
+
+
+        /* Styles des boutons avec encadrement */
+        .button-primary {
+            background-color: #2563eb; /* bg-blue-600 */
+            color: white; /* text-white */
+            font-weight: 700; /* font-bold */
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-md */
+            transition: all 0.3s ease-in-out; /* transition duration-300 ease-in-out */
+            transform: scale(1); /* transform */
+            border: 2px solid #1e40af; /* border-2 border-blue-800 */
+            cursor: pointer;
+            width: 100%; /* w-full */
+        }
+        .button-primary:hover {
+            background-color: #1d4ed8; /* hover:bg-blue-700 */
+            transform: scale(1.05); /* hover:scale-105 */
+        }
+        .button-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .button-secondary {
+            background-color: #d1d5db; /* bg-gray-300 */
+            color: #374151; /* text-gray-800 */
+            font-weight: 700; /* font-bold */
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-md */
+            transition: all 0.3s ease-in-out; /* transition duration-300 ease-in-out */
+            transform: scale(1); /* transform */
+            cursor: pointer;
+            width: 100%; /* w-full */
+        }
+        .button-secondary:hover {
+            background-color: #9ca3af; /* hover:bg-gray-400 */
+            transform: scale(1.05); /* hover:scale-105 */
+        }
+
+        .button-danger {
+            background-color: #dc2626; /* bg-red-600 */
+            color: white; /* text-white */
+            font-weight: 700; /* font-bold */
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-md */
+            transition: all 0.3s ease-in-out; /* transition duration-300 ease-in-out */
+            transform: scale(1); /* transform */
+            border: 2px solid #991b1b; /* border-2 border-red-800 */
+            cursor: pointer;
+            width: 100%; /* w-full */
+        }
+        .button-danger:hover {
+            background-color: #b91c1c; /* hover:bg-red-700 */
+            transform: scale(1.05); /* hover:scale-105 */
+        }
+        .button-danger:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem; /* p-3 */
+            border: 1px solid #d1d5db; /* border border-gray-300 */
+            border-radius: 0.5rem; /* rounded-lg */
+            outline: none; /* focus:outline-none */
+            box-shadow: none;
+        }
+        .input-field:focus {
+            border-color: #3b82f6; /* focus:ring-blue-500 */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* focus:ring-2 focus:ring-blue-500 */
+        }
+
+        .info-card {
+            background-color: #eff6ff; /* bg-blue-50 */
+            border: 1px solid #bfdbfe; /* border border-blue-200 */
+            color: #1e40af; /* text-blue-800 */
+            padding: 1rem; /* p-4 */
+            border-radius: 0.5rem; /* rounded-lg */
+            text-align: center;
+            font-weight: 600; /* font-semibold */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .history-box {
+            background-color: #f9fafb; /* bg-gray-50 */
+            border: 1px solid #e5e7eb; /* border border-gray-200 */
+            padding: 1rem; /* p-4 */
+            border-radius: 0.5rem; /* rounded-lg */
+            height: 12rem; /* h-48 */
+            overflow-y: auto;
+            font-size: 0.875rem; /* text-sm */
+            word-break: break-all;
+        }
+
+        /* Style pour le message modal */
+        .modal {
+            /* display: none; est maintenant géré par JS */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            display: flex; /* Toujours flex dans la CSS, JS gère le display: none */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+        /* Styles pour la modale de confirmation */
+        .confirm-modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container">
+        <h1 class="text-5xl font-extrabold text-center text-gray-800 mb-4 uppercase tracking-widest">
+            Tombola SQUARE Festival
+        </h1>
+
+        <!-- Section de configuration -->
+        <div id="setup-section" class="flex flex-col gap-4">
+            <label for="maxNumberInput" class="text-gray-700 text-lg font-medium">Nombre maximum de tickets :</label>
+            <input type="number" id="maxNumberInput" value="100" min="1" class="input-field">
+            <button id="startRaffleButton" class="button-primary">Démarrer la Tombola</button>
+        </div>
+
+        <!-- Section de tirage (cachée initialement) -->
+        <div id="raffle-section" class="hidden flex flex-col gap-4">
+            <div class="info-card">
+                <p class="text-lg">Numéro tiré :</p>
+                <span id="lastDrawnNumber" class="font-bold text-6xl text-blue-700 block mt-2">--</span>
+            </div>
+            <div class="info-card">
+                <p class="text-md">Numéros restants :</p>
+                <span id="remainingNumbersCount" class="font-bold text-xl text-blue-700 block mt-1">--</span>
+            </div>
+
+            <button id="drawNumberButton" class="button-primary">Tirer un numéro</button>
+            <button id="resetRaffleButton" class="button-danger">Réinitialiser</button>
+
+            <h2 class="text-xl font-semibold text-gray-700 mt-4">Historique des tirages :</h2>
+            <div id="drawnNumbersHistory" class="history-box">
+                <!-- Les numéros tirés apparaîtront ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale personnalisée pour les messages (simple) -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModalButton">&times;</span>
+            <p id="modalMessage" class="text-lg font-semibold text-gray-800"></p>
+            <button id="modalOkButton" class="button-primary mt-4 py-2 px-4">OK</button>
+        </div>
+    </div>
+
+    <!-- Modale de confirmation personnalisée -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <p id="confirmMessage" class="text-lg font-semibold text-gray-800"></p>
+            <div class="confirm-modal-buttons">
+                <button id="confirmYesButton" class="button-danger py-2 px-4">Oui</button>
+                <button id="confirmNoButton" class="button-secondary py-2 px-4">Non</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales pour l'état de la tombola
+        let maxNumber = 0;
+        let availableNumbers = [];
+        let drawnNumbers = [];
+
+        // Récupération des éléments du DOM
+        const setupSection = document.getElementById('setup-section');
+        const raffleSection = document.getElementById('raffle-section');
+        const maxNumberInput = document.getElementById('maxNumberInput');
+        const startRaffleButton = document.getElementById('startRaffleButton');
+        const drawNumberButton = document.getElementById('drawNumberButton');
+        const resetRaffleButton = document.getElementById('resetRaffleButton');
+        const lastDrawnNumberSpan = document.getElementById('lastDrawnNumber');
+        const remainingNumbersCountSpan = document.getElementById('remainingNumbersCount');
+        const drawnNumbersHistoryDiv = document.getElementById('drawnNumbersHistory');
+
+        // Éléments de la modale de message simple
+        const customModal = document.getElementById('customModal');
+        const closeModalButton = document.getElementById('closeModalButton');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalOkButton = document.getElementById('modalOkButton');
+
+        // Éléments de la modale de confirmation
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmMessage = document.getElementById('confirmMessage');
+        const confirmYesButton = document.getElementById('confirmYesButton');
+        const confirmNoButton = document.getElementById('confirmNoButton');
+
+        /**
+         * Affiche un message dans une modale simple.
+         * @param {string} message Le message à afficher.
+         */
+        function showCustomModal(message) {
+            modalMessage.textContent = message;
+            customModal.style.display = 'flex'; // Affiche la modale
+            console.log("Custom modal shown:", message);
+        }
+
+        /**
+         * Cache la modale simple.
+         */
+        function hideCustomModal() {
+            customModal.style.display = 'none'; // Cache la modale
+            console.log("Custom modal hidden.");
+        }
+
+        /**
+         * Affiche une modale de confirmation et renvoie une Promise.
+         * @param {string} message Le message de confirmation à afficher.
+         * @returns {Promise<boolean>} Une Promise qui se résout à true si l'utilisateur clique sur "Oui", false sinon.
+         */
+        function showConfirmModal(message) {
+            return new Promise((resolve) => {
+                confirmMessage.textContent = message;
+                confirmModal.style.display = 'flex'; // Affiche la modale de confirmation
+                console.log("Confirm modal shown:", message);
+
+                const onYes = () => {
+                    console.log("Yes button clicked");
+                    confirmModal.style.display = 'none'; // Cache la modale
+                    confirmYesButton.removeEventListener('click', onYes);
+                    confirmNoButton.removeEventListener('click', onNo);
+                    resolve(true);
+                };
+
+                const onNo = () => {
+                    console.log("No button clicked");
+                    confirmModal.style.display = 'none'; // Cache la modale
+                    confirmYesButton.removeEventListener('click', onYes);
+                    confirmNoButton.removeEventListener('click', onNo);
+                    resolve(false);
+                };
+
+                // S'assure que les écouteurs d'événements sont ajoutés à chaque fois que la modale est affichée
+                confirmYesButton.addEventListener('click', onYes);
+                confirmNoButton.addEventListener('click', onNo);
+            });
+        }
+
+        /**
+         * Met à jour l'affichage de l'historique des numéros tirés.
+         * Les numéros sont triés par ordre croissant et affichés à la suite.
+         */
+        function updateDrawnNumbersHistory() {
+            if (drawnNumbers.length === 0) {
+                drawnNumbersHistoryDiv.textContent = 'Aucun numéro tiré pour le moment.';
+            } else {
+                // Trie les numéros tirés par ordre croissant
+                const sortedDrawnNumbers = [...drawnNumbers].sort((a, b) => a - b);
+                drawnNumbersHistoryDiv.textContent = sortedDrawnNumbers.join(', ');
+            }
+        }
+
+        /**
+         * Initialise la tombola avec le nombre maximum défini.
+         */
+        function initializeRaffle() {
+            maxNumber = parseInt(maxNumberInput.value);
+
+            // Validation de l'entrée
+            if (isNaN(maxNumber) || maxNumber <= 0) {
+                showCustomModal("Veuillez entrer un nombre valide et supérieur à 0 pour le nombre maximum de tickets.");
+                return;
+            }
+
+            // Réinitialisation des tableaux de numéros
+            availableNumbers = Array.from({ length: maxNumber }, (_, i) => i + 1);
+            drawnNumbers = [];
+
+            // Mise à jour de l'interface
+            lastDrawnNumberSpan.textContent = '--';
+            remainingNumbersCountSpan.textContent = maxNumber;
+            updateDrawnNumbersHistory(); // Met à jour l'historique vide
+
+            // Affichage de la section de tirage et masquage de la section de configuration
+            setupSection.classList.add('hidden');
+            raffleSection.classList.remove('hidden');
+            drawNumberButton.disabled = false; // Active le bouton de tirage
+            resetRaffleButton.disabled = false; // Active le bouton de réinitialisation
+        }
+
+        /**
+         * Tire un numéro au hasard parmi les numéros disponibles.
+         */
+        function drawNumber() {
+            if (availableNumbers.length === 0) {
+                showCustomModal("Tous les numéros ont déjà été tirés ! La tombola est terminée.");
+                drawNumberButton.disabled = true; // Désactive le bouton de tirage
+                return;
+            }
+
+            // Sélectionne un index aléatoire
+            const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+            const drawnNumber = availableNumbers[randomIndex];
+
+            // Supprime le numéro des disponibles et l'ajoute aux tirés
+            availableNumbers.splice(randomIndex, 1);
+            drawnNumbers.push(drawnNumber);
+
+            // Mise à jour de l'interface
+            lastDrawnNumberSpan.textContent = drawnNumber;
+            remainingNumbersCountSpan.textContent = availableNumbers.length;
+            updateDrawnNumbersHistory(); // Met à jour l'historique
+
+            // Si tous les numéros sont tirés
+            if (availableNumbers.length === 0) {
+                showCustomModal("Félicitations ! Tous les numéros ont été tirés. La tombola est terminée.");
+                drawNumberButton.disabled = true;
+            }
+        }
+
+        /**
+         * Réinitialise complètement la tombola.
+         */
+        async function resetRaffle() {
+            console.log("resetRaffle called");
+            const confirmed = await showConfirmModal("Êtes-vous sûr de vouloir réinitialiser la tombola ? Tous les tirages seront perdus.");
+            console.log("Confirmed:", confirmed);
+            
+            if (confirmed) {
+                maxNumber = 0;
+                availableNumbers = [];
+                drawnNumbers = [];
+
+                // Réinitialisation de l'interface
+                lastDrawnNumberSpan.textContent = '--';
+                remainingNumbersCountSpan.textContent = '--';
+                drawnNumbersHistoryDiv.innerHTML = '';
+                maxNumberInput.value = '100'; // Remet la valeur par défaut
+
+                // Affichage de la section de configuration et masquage de la section de tirage
+                setupSection.classList.remove('hidden');
+                raffleSection.classList.add('hidden');
+                drawNumberButton.disabled = true; // Désactive le bouton de tirage
+                resetRaffleButton.disabled = true; // Désactive le bouton de réinitialisation
+            }
+        }
+
+        // Ajout des écouteurs d'événements
+        startRaffleButton.addEventListener('click', initializeRaffle);
+        drawNumberButton.addEventListener('click', drawNumber);
+        resetRaffleButton.addEventListener('click', resetRaffle);
+
+        // Écouteurs d'événements pour la modale de message simple
+        closeModalButton.addEventListener('click', hideCustomModal);
+        modalOkButton.addEventListener('click', hideCustomModal);
+        window.addEventListener('click', (event) => {
+            if (event.target == customModal) {
+                hideCustomModal();
+            }
+        });
+
+        // Initialisation au chargement de la page (masque la section de tirage et les modales)
+        document.addEventListener('DOMContentLoaded', () => {
+            raffleSection.classList.add('hidden');
+            drawNumberButton.disabled = true;
+            resetRaffleButton.disabled = true;
+            customModal.style.display = 'none'; // S'assure que la modale simple est cachée au démarrage
+            confirmModal.style.display = 'none'; // S'assure que la modale de confirmation est cachée au démarrage
+        });
+
+    </script>
+</body>
+</html>
